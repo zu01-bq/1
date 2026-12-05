@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "case_id": "EXAMPLE-ONLY-SCHEMATIC",
+  "title": "EXAMPLE ONLY — Synthetic regulation",
+  "description": "Synthetic software example; not a formal case answer or a biological claim.",
+  "width": 1000,
+  "height": 600,
+  "font_family": "Arial, Helvetica, sans-serif",
+  "evidence": [
+    {
+      "id": "ev-entities",
+      "source": "methods.txt",
+      "locator": "line 2",
+      "quote": "The synthetic module contains Protein A, Protein B, and Protein C.",
+      "kind": "explicit"
+    },
+    {
+      "id": "ev-activation",
+      "source": "methods.txt",
+      "locator": "line 3",
+      "quote": "Protein A activates Protein B.",
+      "kind": "explicit"
+    },
+    {
+      "id": "ev-inhibition",
+      "source": "methods.txt",
+      "locator": "line 4",
+      "quote": "Protein C inhibits Protein B.",
+      "kind": "explicit"
+    },
+    {
+      "id": "ev-task",
+      "source": "task.md",
+      "locator": "first paragraph",
+      "quote": "Create one editable relationship schematic from methods.txt.",
+      "kind": "user_request"
+    }
+  ],
+  "groups": [
+    {
+      "id": "synthetic-module",
+      "label": "Synthetic module",
+      "contains": ["protein-a", "protein-b", "protein-c"],
+      "evidence": ["ev-entities"],
+      "fill": "#F8F9F9",
+      "stroke": "#85929E"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "protein-a",
+      "label": "Protein A",
+      "evidence": ["ev-entities"],
+      "fill": "#D6EAF8",
+      "stroke": "#2E86C1"
+    },
+    {
+      "id": "protein-b",
+      "label": "Protein B",
+      "evidence": ["ev-entities"],
+      "fill": "#E8DAEF",
+      "stroke": "#7D3C98"
+    },
+    {
+      "id": "protein-c",
+      "label": "Protein C",
+      "evidence": ["ev-entities"],
+      "fill": "#D5F5E3",
+      "stroke": "#239B56"
+    }
+  ],
+  "edges": [
+    {
+      "id": "a-activates-b",
+      "source": "protein-a",
+      "target": "protein-b",
+      "relation": "activation",
+      "label": "activates",
+      "evidence": ["ev-activation"]
+    },
+    {
+      "id": "c-inhibits-b",
+      "source": "protein-c",
+      "target": "protein-b",
+      "relation": "inhibition",
+      "label": "inhibits",
+      "evidence": ["ev-inhibition"],
+      "bend": 70
+    }
+  ],
+  "annotations": [
+    {
+      "id": "example-label",
+      "text": "Synthetic example — not research evidence",
+      "x": 30,
+      "y": 575,
+      "w": 400,
+      "font_size": 14,
+      "color": "#707B7C",
+      "role": "decorative",
+      "evidence": ["ev-task"]
+    }
+  ],
+  "legend": [
+    {"relation": "activation", "label": "Activation"},
+    {"relation": "inhibition", "label": "Inhibition"}
+  ],
+  "legend_x": 330,
+  "legend_y": 560
+}

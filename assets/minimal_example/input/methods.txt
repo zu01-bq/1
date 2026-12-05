@@ -1,0 +1,4 @@
+EXAMPLE ONLY: all entities and relationships below are synthetic and exist solely to test the software.
+The synthetic module contains Protein A, Protein B, and Protein C.
+Protein A activates Protein B.
+Protein C inhibits Protein B.

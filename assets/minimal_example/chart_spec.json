@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "case_id": "EXAMPLE-ONLY-CHART",
+  "title": "EXAMPLE ONLY — Synthetic source-data chart",
+  "description": "Direct mapping of four synthetic CSV cells; not a formal case answer.",
+  "width": 1000,
+  "height": 650,
+  "evidence": [
+    {
+      "id": "ev-axis",
+      "source": "task.md",
+      "locator": "second paragraph",
+      "quote": "Use Response (synthetic unit) as the y-axis label, preserve the two condition categories and both series",
+      "kind": "user_request"
+    },
+    {
+      "id": "ev-before-control",
+      "source": "data.csv",
+      "locator": "row 2, columns condition and control",
+      "data": {"condition": "Before", "series": "control", "value": 1.0, "unit": "synthetic unit"},
+      "kind": "explicit"
+    },
+    {
+      "id": "ev-before-test",
+      "source": "data.csv",
+      "locator": "row 2, columns condition and test",
+      "data": {"condition": "Before", "series": "test", "value": 1.5, "unit": "synthetic unit"},
+      "kind": "explicit"
+    },
+    {
+      "id": "ev-after-control",
+      "source": "data.csv",
+      "locator": "row 3, columns condition and control",
+      "data": {"condition": "After", "series": "control", "value": 2.0, "unit": "synthetic unit"},
+      "kind": "explicit"
+    },
+    {
+      "id": "ev-after-test",
+      "source": "data.csv",
+      "locator": "row 3, columns condition and test",
+      "data": {"condition": "After", "series": "test", "value": 2.5, "unit": "synthetic unit"},
+      "kind": "explicit"
+    }
+  ],
+  "nodes": [],
+  "edges": [],
+  "groups": [],
+  "annotations": [],
+  "chart": {
+    "type": "bar",
+    "x_label": "Condition",
+    "y_label": "Response",
+    "y_unit": "synthetic unit",
+    "y_min": 0,
+    "show_values": true,
+    "evidence": ["ev-axis"],
+    "series": [
+      {
+        "name": "control",
+        "color": "#2874A6",
+        "evidence": ["ev-axis"],
+        "points": [
+          {"x": "Before", "y": 1.0, "evidence": ["ev-before-control"]},
+          {"x": "After", "y": 2.0, "evidence": ["ev-after-control"]}
+        ]
+      },
+      {
+        "name": "test",
+        "color": "#B03A2E",
+        "evidence": ["ev-axis"],
+        "points": [
+          {"x": "Before", "y": 1.5, "evidence": ["ev-before-test"]},
+          {"x": "After", "y": 2.5, "evidence": ["ev-after-test"]}
+        ]
+      }
+    ]
+  }
+}

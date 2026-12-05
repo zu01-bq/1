@@ -1,0 +1,34 @@
+{
+  "review_preview": {
+    "width_px": 1200,
+    "height_px": 800,
+    "dpi": 144,
+    "formats": ["png", "pdf"],
+    "color_space": "RGB",
+    "use": "On-screen scientific and layout inspection"
+  },
+  "single_column_85mm": {
+    "width_mm": 85,
+    "width_px_at_96dpi": 321,
+    "suggested_svg_width_px": 642,
+    "dpi": 600,
+    "formats": ["pdf", "png"],
+    "color_space": "RGB unless the target journal specifies a CMYK profile",
+    "use": "Approximate single-column figure; target journal instructions take precedence"
+  },
+  "double_column_180mm": {
+    "width_mm": 180,
+    "width_px_at_96dpi": 680,
+    "suggested_svg_width_px": 1360,
+    "dpi": 600,
+    "formats": ["pdf", "png"],
+    "color_space": "RGB unless the target journal specifies a CMYK profile",
+    "use": "Approximate double-column figure; target journal instructions take precedence"
+  },
+  "notes": [
+    "SVG px are treated as 1/96 inch only for preset calculation; vector PDF remains resolution independent.",
+    "Do not claim CMYK conversion without an actual ICC-profile-aware conversion step.",
+    "EPS/TIFF export is not implemented by figure_spec.py; use an available documented converter and record its version, command, and checks when the contract requests those formats.",
+    "Use the case/canvas/export parameters instead of a preset whenever they are supplied."
+  ]
+}

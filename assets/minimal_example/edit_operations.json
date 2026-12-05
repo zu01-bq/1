@@ -1,0 +1,13 @@
+{
+  "case_id": "EXAMPLE-ONLY-EDIT",
+  "operations": [
+    {
+      "id": "protein-a-shape",
+      "op": "set_attribute",
+      "attribute": "fill",
+      "value": "#FDEBD0",
+      "reason": "EXAMPLE ONLY: change the source-independent node color while preserving all labels, relations, ids, and unrelated elements.",
+      "evidence": ["ev-task"]
+    }
+  ]
+}
